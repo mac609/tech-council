@@ -126,14 +126,15 @@ Use these conventions to indicate the status of each criterion.
 
   - *Note: This applies to optional third-party integrations and their configurations only. Required environment variables (those without sensible defaults) should fail fast on startup per the Environment Variables Policy.*
 
-* [ ] UNACCEPTABLE Sonarqube hasn't identified any security issues, any high or greater severity issues, or excessive (>3%) duplication (6); and any disabled or intentionally ignored rules/recommendations are reasonably justified.
+- [x] ACCEPTABLE Sonarqube hasn't identified any security issues, any high or greater severity issues, or excessive (>3%) duplication (6); and any disabled or intentionally ignored rules/recommendations are reasonably justified.
   - **Automated result: MANUAL REVIEW.** An earlier SonarCloud analysis was for `19.7.0-SNAPSHOT`, rather than the evaluated `v19.6.2` release.
   - **Additional verification (November 30):** The SonarCloud long-lived branch `release-19.6.2` matches the evaluated release commit. Overall analysis reports A ratings for security, reliability, and maintainability; zero security issues; zero security hotspots; and 0% code duplication. The quality gate is reported as not computed.
   - **Issue severity:** Review of the 26 open issues confirmed that none is classified as High or Blocker. No issues were marked as Accepted or False positive.
-  - **Quality profile review:** The current default FOLIO Java Way profile inherits from Sonar way comprehensive. Two rules are excluded: multiple break or continue statements and duplicate string literals. Two rules are overridden: the cognitive complexity threshold is increased from 15 to 30, and additional assertion methods are recognized for testing.
-  - **Remaining work:** Confirm that this quality profile was used for the evaluated release, establish whether the community-level customizations are reasonably justified, and verify whether mod-users has any module-specific rule exclusions or suppressions.
-  - **Conclusion: UNACCEPTABLE pending final verification.** The reported security, issue severity, and duplication measurements satisfy the corresponding requirements. Rule customization and suppression requirements remain to be confirmed. No violation of these requirements has been established.
-  - **Source:** [SonarCloud overall analysis — release-19.6.2](https://sonarcloud.io/summary/overall?id=org.folio%3Amod-users&branch=release-19.6.2).
+  - **Quality profile review:** The mod-users module uses the FOLIO Java Way quality profile. As clarified by the reviewer, this profile is managed centrally by FOLIO and cannot be modified by individual development teams. Differences between FOLIO Java Way and Sonar way comprehensive do not require justification under this acceptance criterion.
+  - **Conclusion: ACCEPTABLE.** The reported security, issue severity, and duplication measurements satisfy the corresponding requirements. The module uses the required FOLIO Java Way quality profile. No evidence of unjustified module-specific rule exclusions or suppressions was identified during the evaluation.
+  - **Sources:**
+    - [SonarCloud overall analysis — release-19.6.2](https://sonarcloud.io/summary/overall?id=org.folio%3Amod-users&branch=release-19.6.2).
+    - [SonarCloud project information — mod-users](https://sonarcloud.io/project/information?id=org.folio%3Amod-users).
   - See [Rule Customization](https://dev.folio.org/guides/code-analysis/#rule-customization) details.
 
 * [x] ACCEPTABLE Uses [officially supported](https://folio-org.atlassian.net/wiki/spaces/TC/pages/5053681/Officially+Supported+Technologies) build tools (3, 5, 13)
